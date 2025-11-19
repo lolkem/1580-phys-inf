@@ -1,0 +1,144 @@
+namespace WindowsFormsApp13
+{
+    public partial class Form1 : Form
+    {
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void trackBar1_Scroll(object sender, EventArgs e)
+        {
+            this.Text = $"Интенсивность: {trackBar1.Value}";
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // Проверка действия
+            bool actionRun = radioButton1.Checked;
+            bool actionJump = radioButton2.Checked;
+            if (!actionRun && !actionJump)
+            {
+                MessageBox.Show("Выберите действие (Бег или Прыжки).", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Проверка преобразования
+            bool toFood = radioButton5.Checked; // еда (ккал)
+            bool toPhone = radioButton3.Checked; // заряд телефона
+            bool toLamp = radioButton4.Checked;  // лампочка
+            bool toKettle = radioButton6.Checked; // кипячение чайника
+            bool toCar = radioButton7.Checked;   // движение автомобиля
+
+            if (!toFood && !toPhone && !toLamp && !toKettle && !toCar)
+            {
+                MessageBox.Show("Выберите, во что преобразовать энергию.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Время и интенсивность
+            if (!double.TryParse(textBox1.Text, out double timeMin) || timeMin <= 0)
+            {
+                MessageBox.Show("Введите корректное время (в минутах).", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int intensity = trackBar1.Value;
+
+            // Базовые значения (усреднённые)
+            double baseKcalPerMin = actionRun ? 10.0 : 8.0;
+            double kcalPerMin = baseKcalPerMin * (intensity / 5.0);
+            double totalKcal = kcalPerMin * timeMin;
+            double totalJ = totalKcal * 4184.0;
+
+            // Энергетические эквиваленты
+            double phoneEnergyJ = 15000.0;          // заряд телефона
+            double lampEnergyPerHourJ = 36000.0;    // лампа 10 Вт (1 час)
+            double kettleEnergyJ = 240000.0;        // 1 минута кипячения чайника (примерно)
+            double carEnergyJPerMeter = 2000.0;     // авто тратит ~2 кДж на 1 метр движения
+
+            string resultMsg = $"⏱ Время: {timeMin} мин\n" +
+                               $"🔥 Интенсивность: {intensity}/10\n\n" +
+                               $"Потрачено: {totalKcal:F1} ккал ({totalJ:F0} Дж)\n\n";
+
+            // Выбор преобразования
+            if (toFood)
+            {
+                resultMsg += $"🍎 Это эквивалентно {totalKcal:F1} ккал пищи.\n(Например, {totalKcal / 52:F1} яблок или {totalKcal / 250:F1} шоколадок)";
+            }
+            else if (toPhone)
+            {
+                double phones = totalJ / phoneEnergyJ;
+                resultMsg += $"🔋 Энергии хватит, чтобы зарядить телефон {phones:F2} раз(а).";
+            }
+            else if (toLamp)
+            {
+                double lampHours = totalJ / lampEnergyPerHourJ;
+                resultMsg += $"💡 Энергии хватит, чтобы лампочка 10 Вт горела {lampHours:F2} часов.";
+            }
+            else if (toKettle)
+            {
+                double kettleMinutes = totalJ / kettleEnergyJ;
+                resultMsg += $"☕ Этой энергии хватит, чтобы чайник кипел {kettleMinutes:F2} минут(ы).";
+            }
+            else if (toCar)
+            {
+                double meters = totalJ / carEnergyJPerMeter;
+                resultMsg += $"🚗 Энергии хватит, чтобы автомобиль проехал {meters:F1} метров.";
+            }
+
+            MessageBox.Show(resultMsg, "Результат", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void radioButton3_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton4_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton5_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton6_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton7_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
